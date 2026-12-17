@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPL 7 Ahmedabad | Live Cricket Auction Portal</title>
+  <meta name="description" content="SPL 7 Ahmedabad — Sol Gaam Leva Patidar Unity Live Cricket Auction Management Portal" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="crest-wrap" aria-hidden="true">
+          <svg viewBox="0 0 64 64" class="spl-crest">
+            <defs>
+              <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7dc81" />
+                <stop offset="50%" stop-color="#e5be53" />
+                <stop offset="100%" stop-color="#a87b1e" />
+              </linearGradient>
+            </defs>
+            <path d="M32 4 L56 14 V31 C56 46 45 56 32 60 C19 56 8 46 8 31 V14 Z" fill="#0d172b" stroke="url(#crestGold)" stroke-width="2.5" />
+            <path d="M23 44 L41 18" stroke="url(#crestGold)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M39 20 L45 14" stroke="#f7dc81" stroke-width="4.5" stroke-linecap="round" />
+            <line x1="25" y1="26" x2="25" y2="44" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="32" y1="24" x2="32" y2="44" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+            <line x1="39" y1="26" x2="39" y2="44" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="43" cy="40" r="4.5" fill="url(#crestGold)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">SPL 7</span>
+          <span class="brand-city">AHMEDABAD</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <a href="#dashboard" class="nav-item" data-route="dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span>My Team &amp; Plan</span>
+        </a>
+        <a href="#auction-entry" class="nav-item nav-item-primary" data-route="auction-entry">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 5.5 18.5 9.5"/><path d="m12 8 4 4-8.5 8.5a2.12 2.12 0 0 1-3-3L12 8Z"/><path d="M16 4l4 4"/><path d="M2 22h10"/></svg>
+          </span>
+          <span>Record Bid (Live)</span>
+          <span class="nav-live-dot" aria-hidden="true"></span>
+        </a>
+        <a href="#players" class="nav-item" data-route="players">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span>Player Pool</span>
+        </a>
+        <a href="#teams" class="nav-item" data-route="teams">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          </span>
+          <span>Other Teams</span>
+        </a>
+      </nav>
+
+      <!-- JS Power Franchise Logo Card (left sidebar open space) -->
+      <div class="sidebar-logo-showcase">
+        <div class="sls-img-frame">
+          <img src="assets/js-power-logo.jpg" alt="JS Power Logo" class="sls-img" />
+        </div>
+        <div class="sls-caption">
+          <span class="sls-team">JS POWER</span>
+          <span class="sls-sub">SPL 7 FRANCHISE</span>
+        </div>
+      </div>
+
+      <!-- Live Focus Team Mini Widget -->
+      <div class="sidebar-focus-card" id="sidebarFocusCard">
+        <div class="sidebar-focus-label">AKSHAY &amp; VISHWA</div>
+        <div class="sidebar-focus-name" id="sidebarFocusName">JS Power</div>
+        <div class="sidebar-focus-metrics">
+          <div>
+            <span class="sf-key">Purse Left</span>
+            <strong class="sf-val mono-val" id="sidebarFocusBudget">—</strong>
+          </div>
+          <div>
+            <span class="sf-key">Squad (14)</span>
+            <strong class="sf-val mono-val" id="sidebarFocusSquad">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm btn-block" id="openSettingsBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          API &amp; Sync Settings
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Premium Hero Header -->
+      <header class="hero-header">
+        <div class="hero-header-inner">
+          <div class="hero-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" type="button">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="hero-identity">
+              <div class="hero-kicker">SOL GAAM LEVA PATIDAR UNITY</div>
+              <div class="hero-title-row">
+                <h1 class="hero-title">SPL 7</h1>
+                <span class="hero-divider" aria-hidden="true">•</span>
+                <span class="hero-city">AHMEDABAD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="connection-pill" id="connectionPill" role="status" aria-live="polite">
+              <span class="conn-dot" id="connDot"></span>
+              <div class="conn-text">
+                <span class="conn-label" id="connLabel">Initializing</span>
+                <span class="conn-sub" id="connSub">—</span>
+              </div>
+            </div>
+            <button class="btn btn-outline-gold btn-sm" id="manualSyncBtn" type="button" title="Refresh data from Google Sheets now">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span class="hide-xs">Sync</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Configuration / Error Banner -->
+      <div id="globalBanner" class="global-banner hidden"></div>
+
+      <!-- Dynamic Page Container -->
+      <main class="page-content" id="pageContent">
+        <div class="skeleton-page">
+          <div class="skeleton-row">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+          <div class="skeleton-block"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Quick Navigation">
+    <a href="#dashboard" class="mnav-item" data-route="dashboard">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>My Plan</span>
+    </a>
+    <a href="#auction-entry" class="mnav-item" data-route="auction-entry">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 8 4 4-8.5 8.5a2.12 2.12 0 0 1-3-3L12 8Z"/><path d="M16 4l4 4"/><path d="M2 22h10"/></svg>
+      <span>Record</span>
+    </a>
+    <a href="#players" class="mnav-item" data-route="players">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Players</span>
+    </a>
+    <a href="#teams" class="mnav-item" data-route="teams">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+      <span>Teams</span>
+    </a>
+  </nav>
+
+  <!-- Confirmation & Settings Modal -->
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalTitle">Confirm Action</h3>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts (deferred, works seamlessly on file://, localhost, GitHub Pages, Netlify) -->
+  <script defer src="config.js"></script>
+  <script defer src="js/currency.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/pages/dashboard.js"></script>
+  <script defer src="js/pages/auction-entry.js"></script>
+  <script defer src="js/pages/player-register.js"></script>
+  <script defer src="js/pages/team-comparison.js"></script>
+  <script defer src="js/pages/team-detail.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
